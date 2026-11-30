@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-apps-v1';
+const CACHE_NAME = 'my-apps-v2';
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -6,7 +6,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, { cache: 'no-cache' });
       if (response.ok) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
