@@ -80,7 +80,7 @@
     (async () => {
       const apps = document.getElementById('apps');
       // Always shown, also when the GitHub API cannot list the other apps.
-      const fixed = [['handheld.html', 'handheld/'], ['my-weather.html', 'me/my-weather.html']];
+      const fixed = [['handheld.html', 'handheld/'], ['my-weather.html', 'me/my-weather.html'], ['car-in-spain.html', 'bill-a-spani/']];
       const fixedNames = fixed.map(([name]) => name);
       const showFixed = () => apps.prepend(...fixed.map(([name, href]) => appTile(name, href)));
       showFixed();

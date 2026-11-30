@@ -39,6 +39,10 @@ window.APP_ICONS = (() => {
         <path d="M36 30c-5-8-14-8-20-3 8-1 13 0 20 3zM36 30c5-8 14-8 20-3-8-1-13 0-20 3zM36 30c-1-10-8-15-15-14 8 2 12 7 15 14zM36 30c1-10 8-15 15-14-8 2-12 7-15 14z" fill="#43b36b"/>
         <circle cx="33" cy="33" r="2.5" fill="#8a4a0c"/><circle cx="39" cy="33" r="2.5" fill="#8a4a0c"/>`)
     },
+    'car-in-spain': {
+      bg: 'linear-gradient(145deg,#e8892b,#a8431a)',
+      svg: svg(`<path d="M10 44l6-16c1-3 3-4 6-4h28c3 0 5 1 6 4l6 16v10H10z" fill="#fff"/><path d="M20 28h32l4 12H16z" fill="#a8431a" opacity=".35"/><circle cx="22" cy="54" r="6" fill="#2a2b2e"/><circle cx="50" cy="54" r="6" fill="#2a2b2e"/>`)
+    },
     hjarta: {
       bg: 'linear-gradient(145deg,#c9364b,#7a1f2b)',
       svg: svg(`
