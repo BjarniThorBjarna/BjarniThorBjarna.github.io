@@ -28,6 +28,25 @@ self.addEventListener('fetch', (event) => {
   // Back from Microsoft's sign-in (?code=...): always the network, never a kept page.
   if (ownFile && url.searchParams.has('code')) return;
 
+  // The engine's files on Google's CDN never change at a given address (the address has the engine version), so the
+  // kept copy is used straight away: a restart no longer downloads several MB before the app appears.
+  if (!ownFile) {
+    event.respondWith(
+      caches.match(request).then(
+        (kept) =>
+          kept ||
+          fetch(request).then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          }),
+      ),
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(request)
       .then((response) => {
