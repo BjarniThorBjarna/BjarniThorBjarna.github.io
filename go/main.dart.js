@@ -106273,7 +106273,7 @@ VC(a,b,c,d){return this.nt(a,b,c,null,d)},
 awl(a3,a4,a5,a6,a7){var s=0,r=A.o(t.a),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2
 var $async$nt=A.p(function(a8,a9){if(a8===1){o.push(a9)
 s=p}for(;;)switch(s){case 0:if(a5==null){j=$.er
-i=u.h+j.a+"/"+j.b+"/api/rdn/handheld/v1.0"}else{j=$.er
+i=u.h+j.a+"/"+j.b+"/api/rdn/go/v1.0"}else{j=$.er
 i=u.h+j.a+"/"+j.b+"/api/"+a5}h=B.c.bl(a4,"http")?a4:i+"/"+a4
 g=A.b1r(a3,A.hu(h,0,null))
 g.r.m(0,"Accept","application/json")
