@@ -80,37 +80,20 @@ const ICON = {
   ask: svg('<path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .7-1 1.3M12 13.6v.01"/>'),
   gear: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
   sleep: svg('<path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/>'),
-  pain: svg('<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>'),
+  pain: svg('<path d="M2.5 12.5h4.5l2.5-7 4.5 13 2.5-6h5"/>'),
   meds: svg('<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M9.4 8.9l5.2 6.2"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'), minus: svg('<path d="M5 12h14"/>'),
   x: svg('<path d="M6 6l12 12M18 6L6 18"/>')
 };
-// ---------- Fígúrur ----------
-const INK = 'fill="none" stroke="var(--on)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
-const petals = (n, r, c, R) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return `<circle cx="${(c + R * Math.sin(a)).toFixed(1)}" cy="${(c - R * Math.cos(a)).toFixed(1)}" r="${r}"/>`; }).join('');
-const eyes = (y, d = 5.5) => `<path d="M${20 - d} ${y}v.01M${20 + d} ${y}v.01" stroke-width="4"/>`;
-// Fimm fígúrur, frá polli upp í blóm.
-const MOODS = [
-  ['var(--bpain)', '<path d="M2 31c0-6 6-7 9-12s5-8 9-8 7 4 9 8 9 6 9 12c0 4-7 5-18 5S2 35 2 31z"/>', eyes(23.5) + '<path d="M16 31q4-4 8 0"/>'],
-  ['color-mix(in oklab, var(--bpain), var(--bsleep))', '<path d="M4 26C4 15 10 8 20 8s16 8 16 18c0 7-5 10-16 10S4 33 4 26z"/>', eyes(21) + '<path d="M15.5 28.5q4.5-3 9 0"/>'],
-  ['var(--bsleep)', '<circle cx="20" cy="20" r="16"/>', eyes(18) + '<path d="M15.5 26h9"/>'],
-  ['color-mix(in oklab, var(--bsleep), var(--bmeds))', '<path d="M20 3c12 0 17 6 17 17s-5 17-17 17S3 31 3 20 8 3 20 3z"/>', eyes(17.5) + '<path d="M14 24q6 5.5 12 0"/>'],
-  ['var(--bmeds)', petals(7, 7.6, 20, 11.2) + '<circle cx="20" cy="20" r="11"/>', '<path d="M12.5 18q2-3 4 0M23.5 18q2-3 4 0"/><path d="M14 23q6 7.5 12 0z" fill="var(--on)"/>']
-];
-const face = i => `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${MOODS[i][0]}">${MOODS[i][1]}</g><g ${INK}>${MOODS[i][2]}</g></svg>`;
-const FACE = INK.replace('--on', '--face');
-const BUDDY = {
-  sleep: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M58 12a38 38 0 1030 56A33 33 0 0158 12z"/><g ${FACE} stroke-width="3.4"><path d="M27 54q5 5 10 0M47 60q5 5 10 0M36 70q4 3 8 1"/><path stroke="var(--on)" d="M70 22h11L70 35h11M88 42h7l-7 8h7"/></g></svg>`,
-  pain: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M50 90C22 70 7 54 9 35 11 17 34 8 50 27 66 8 89 17 91 35c2 19-13 35-41 55z"/><g ${FACE} stroke-width="3.4"><path d="M32 47v.01M56 47v.01" stroke-width="7"/><path d="M37 61q7-5 14 0"/></g><g transform="rotate(-32 73 30)"><rect x="57" y="23" width="32" height="14" rx="7" fill="var(--bsleep)"/><path d="M69 27.5v.01M77 27.5v.01M69 32.5v.01M77 32.5v.01" ${INK} stroke-width="2.6"/></g></svg>`,
-  meds: `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(24 50 50)"><rect x="27" y="7" width="46" height="86" rx="23" fill="var(--art)"/><path d="M27 48V30a23 23 0 0146 0v18z" fill="var(--bpain)"/><g ${FACE} stroke-width="3.4"><path d="M41 60v.01M59 60v.01" stroke-width="7"/><path d="M43 70q7 7 14 0"/></g></g></svg>`
-};
-const buddy = k => h('span', { class: 'buddy', html: BUDDY[k] });
-const THEMES = { ber: ['Bleikt', '#F79BB9', '#FFD6E3', '#D3B5E5', '#5A2440'], haf: ['Haf', '#8FC3E8', '#D3E8F8', '#9FD9D0', '#1F3F5E'], sol: ['Ferskja', '#F8A98F', '#FFDCCF', '#F3CC79', '#5C2E2A'], lime: ['Lauf', '#B5D88C', '#E1F1CF', '#EFA9C8', '#2D4430'] };
+// Líðan og svefn: tunglið fyllist eftir því sem gengur betur.
+const MOON = ['M20 5a15 15 0 010 30 21 21 0 000-30z', 'M20 5a15 15 0 010 30 60 60 0 000-30z', 'M20 5a15 15 0 010 30z', 'M20 5a15 15 0 010 30 9.5 15 0 010-30z', 'M20 5a15 15 0 010 30 15 15 0 010-30z'];
+const moon = i => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="var(--paper)"/><path d="${MOON[i]}" fill="var(--bpain)"/><circle cx="20" cy="20" r="15" fill="none" stroke="var(--on)" stroke-width="1.2"/></svg>`;
+const THEMES = { ber: ['Bleikt', '#F79BB9', '#FFD6E3'], haf: ['Haf', '#8FC3E8', '#D3E8F8'], sol: ['Ferskja', '#F8A98F', '#FFDCCF'], lime: ['Lauf', '#B5D88C', '#E1F1CF'] };
 const themePick = () => {
   const box = h('div', { class: 'themes', role: 'group', 'aria-label': 'Litir' });
-  for (const [k, [name, a, b, c, ink]] of Object.entries(THEMES)) box.append(h('button', { type: 'button', 'aria-pressed': String(db.settings.theme === k), onclick: ev => {
+  for (const [k, [name, a, b]] of Object.entries(THEMES)) box.append(h('button', { type: 'button', 'aria-pressed': String(db.settings.theme === k), onclick: ev => {
     db.settings.theme = k; persist(); look(); [...box.children].forEach(x => x.setAttribute('aria-pressed', String(x === ev.currentTarget)));
-  } }, h('span', { html: `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${b}">${petals(7, 7.6, 20, 11.2)}</g><circle cx="20" cy="20" r="11.5" fill="${a}"/><g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"><path d="M15.5 18v.01M24.5 18v.01" stroke-width="3.6"/><path d="M16 22.5q4 4 8 0"/></g><circle cx="33" cy="7" r="5" fill="${c}"/></svg>` }), name));
+  } }, h('span', { html: `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${b}"/><path d="M20 3a17 17 0 010 34z" fill="${a}"/></svg>` }), name));
   return box;
 };
 const FACE_TXT = ['Mjög illa', 'Illa', 'Sæmilega', 'Vel', 'Mjög vel'];
@@ -130,7 +113,7 @@ const app = document.getElementById('app');
 const go = path => { location.hash = '#/' + path; };
 const back = () => history.back();
 const iconBtn = (icon, label, onclick, disabled) => h('button', { type: 'button', class: 'icon', 'aria-label': label, onclick, disabled: !!disabled, html: ICON[icon] });
-const bar = (title, kind) => h('header', { class: 'bar ' + (kind ? 'c-' + kind : 'plain') }, iconBtn('back', 'Til baka', back), h('h1', null, title), kind ? buddy(kind) : null);
+const bar = (title, kind) => h('header', { class: 'bar ' + (kind ? 'c-' + kind : 'plain') }, iconBtn('back', 'Til baka', back), h('h1', null, title));
 
 // ---------- Útreikningar ----------
 const sorted = () => [...db.entries].sort((a, b) => b.at.localeCompare(a.at) || b.made.localeCompare(a.made));
@@ -176,13 +159,7 @@ function earn(quiet) {
   got.forEach(b => { db.earned[b.id] = today(); });
   if (!quiet && db.settings.badges) newBadges.push(...got);
 }
-const SHAPE = {
-  total: petals(8, 11, 40, 23) + '<circle cx="40" cy="40" r="24"/>',
-  days: '<path d="M22 62a15 15 0 01-2-30 21 21 0 0140-3 17 17 0 01-1 33z"/>',
-  filled: '<path d="M40 69C19 54 9 43 10 29 12 15 30 9 40 23 50 9 68 15 70 29c1 14-9 25-30 40z"/>',
-  run: '<path d="M40 8l9.5 19.5 21.5 3-15.5 15 3.7 21.5L40 57 20.8 67l3.7-21.5L9 30.5l21.5-3z"/>'
-};
-const medal = (b, on) => h('span', { html: `<svg class="medal c-${b.c}${on ? '' : ' off'}" viewBox="0 0 80 80" aria-hidden="true"><g class="rim">${SHAPE[b.by]}</g><g class="body">${SHAPE[b.by]}</g>${on ? '' : `<g fill="var(--sky)">${SHAPE[b.by]}</g>`}<text x="40" y="${{ total: 49, days: 54, filled: 47, run: 51 }[b.by]}">${b.n}</text></svg>` });
+const medal = (b, on) => h('span', { html: `<svg class="medal c-${b.c}${on ? '' : ' off'}" viewBox="0 0 80 80" aria-hidden="true"><circle class="body" cx="40" cy="40" r="37"/><circle class="ring" cx="40" cy="40" r="32"/><text x="40" y="50">${b.n}</text></svg>` });
 
 function store(entry, isNew) {
   const before = JSON.stringify(db);
@@ -203,7 +180,7 @@ function remove(entry) {
 let chartBack = 0, shown = 7;
 function home() {
   const nav = (path, icon, label) => h('a', { href: '#/' + path }, h('span', { html: ICON[icon] }), label);
-  const hill = t => h('a', { class: 'hill ' + t, href: '#/skra/' + t }, h('span', null, TITLE[t]), buddy(t));
+  const hill = t => h('a', { class: 'hill ' + t, href: '#/skra/' + t }, h('span', { html: ICON[t] }), h('span', null, TITLE[t]));
   return [
     h('header', { class: 'top' }, h('h1', null, hello()),
       h('nav', { 'aria-label': 'Valmynd' }, nav('deila', 'share', 'Deila'), nav('spurningar', 'ask', 'Spurningar'), nav('stillingar', 'gear', 'Stillingar'))),
@@ -338,7 +315,7 @@ const field = (label, ...kids) => { const f = h('fieldset', null, h('legend', { 
 const painField = (e, label, key = 'pain') => field(label,
   choose(key === 'pain' ? 'scale' : 'scale low', [...Array.from({ length: 10 }, (_, i) => ({ v: i + 1, txt: String(i + 1), style: `--p:${[22, 30, 38, 46, 54, 63, 72, 81, 90, 100][i]}%` })), { v: 0, txt: 'Engir verkir', cls: 'none' }], () => e[key], v => { e[key] = v; }),
   key !== 'pain' ? null : h('div', { class: 'ends' }, h('span', null, '1 er mjög vægt'), h('span', null, '10 er óbærilegt')));
-const faceField = (e, key, label) => field(label, choose('faces', FACE_TXT.map((txt, i) => ({ v: i + 1, txt, html: face(i) })), () => e[key], v => { e[key] = v; }));
+const faceField = (e, key, label) => field(label, choose('faces', FACE_TXT.map((txt, i) => ({ v: i + 1, txt, html: moon(i) })), () => e[key], v => { e[key] = v; }));
 function stepField(e, key, label, o) {
   const out = h('output', { 'aria-live': 'polite' });
   const paint = () => { out.textContent = e[key] == null ? '–' : o.txt(e[key]); };

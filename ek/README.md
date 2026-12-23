@@ -6,4 +6,4 @@ Verkja- og svefndagbók. Plain HTML, CSS and JavaScript: no build step and no se
 - Publish: put these files in a folder or repository served by GitHub Pages. All paths are relative, so any address works.
 - Install on Android: open the address in Chrome, open the menu, choose "Add to home screen", then "Install".
 - After changing any file, raise the `ek-v…` number in `sw.js` so phones pick up the new version.
-- Font: Gabarito, SIL Open Font License (`font-LICENSE.txt`).
+- Fonts: Instrument Sans and Instrument Serif, SIL Open Font License (`font-LICENSE.txt`).

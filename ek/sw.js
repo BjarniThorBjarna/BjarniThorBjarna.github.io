@@ -1,6 +1,6 @@
 // Hækkaðu útgáfuna þegar appinu er breytt, þá sækir síminn nýju skrárnar.
-const CACHE = 'ek-v3';
-const FILES = ['./', 'index.html', 'app.css', 'app.js', 'font.woff2', 'manifest.webmanifest',
+const CACHE = 'ek-v4';
+const FILES = ['./', 'index.html', 'app.css', 'app.js', 'font.woff2', 'serif.woff2', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/pain-96.png', 'icons/meds-96.png', 'icons/sleep-96.png'];
 
