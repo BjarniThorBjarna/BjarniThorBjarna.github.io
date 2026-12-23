@@ -1,0 +1,21 @@
+{
+  "name": "EK",
+  "short_name": "EK",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "is",
+  "background_color": "#DDE8EA",
+  "theme_color": "#DDE8EA",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Skrá verki", "short_name": "Verkir", "url": "./?log=pain", "icons": [{ "src": "icons/pain-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Skrá lyf", "short_name": "Lyf", "url": "./?log=meds", "icons": [{ "src": "icons/meds-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Skrá svefn", "short_name": "Svefn", "url": "./?log=sleep", "icons": [{ "src": "icons/sleep-96.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}
