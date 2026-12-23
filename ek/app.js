@@ -9,7 +9,7 @@ const fresh = () => ({
   meds: [['Íbúfen', '1 tafla'], ['Íbúfen', '2 töflur'], ['Parasetamól', '1 tafla'], ['Parasetamól', '2 töflur']]
     .map(([name, dose]) => ({ name, dose })),
   causes: ['Sjúkraþjálfun', 'Að lyfta börnum', 'Langur göngutúr'],
-  settings: { help: true, badges: true, look: 'auto' }
+  settings: { help: true, badges: true, look: 'auto', theme: 'ber', picked: false }
 });
 function load() {
   let raw = null;
@@ -85,9 +85,35 @@ const ICON = {
   plus: svg('<path d="M12 5v14M5 12h14"/>'), minus: svg('<path d="M5 12h14"/>'),
   x: svg('<path d="M6 6l12 12M18 6L6 18"/>')
 };
-const MOUTH = ['M13 29q7-8 14 0', 'M13 28q7-4 14 0', 'M13 27h14', 'M13 25q7 5 14 0', 'M12 24q8 10 16 0'];
-const face = i => svg(`<circle cx="20" cy="20" r="16"/><path d="M14.5 16v.01M25.5 16v.01" stroke-width="4"/><path d="${MOUTH[i]}"/>`, 40);
-const FACE_TXT = ['Mjög illa', 'Illa', 'Sæmi­lega', 'Vel', 'Mjög vel'];
+// ---------- Fígúrur ----------
+const INK = 'fill="none" stroke="var(--on)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const petals = (n, r, c, R) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return `<circle cx="${(c + R * Math.sin(a)).toFixed(1)}" cy="${(c - R * Math.cos(a)).toFixed(1)}" r="${r}"/>`; }).join('');
+const eyes = (y, d = 5.5) => `<path d="M${20 - d} ${y}v.01M${20 + d} ${y}v.01" stroke-width="4"/>`;
+// Fimm fígúrur, frá polli upp í blóm.
+const MOODS = [
+  ['var(--pain)', '<path d="M2 31c0-6 6-7 9-12s5-8 9-8 7 4 9 8 9 6 9 12c0 4-7 5-18 5S2 35 2 31z"/>', eyes(23.5) + '<path d="M16 31q4-4 8 0"/>'],
+  ['color-mix(in oklab, var(--pain), var(--sleep))', '<path d="M4 26C4 15 10 8 20 8s16 8 16 18c0 7-5 10-16 10S4 33 4 26z"/>', eyes(21) + '<path d="M15.5 28.5q4.5-3 9 0"/>'],
+  ['var(--sleep)', '<circle cx="20" cy="20" r="16"/>', eyes(18) + '<path d="M15.5 26h9"/>'],
+  ['color-mix(in oklab, var(--sleep), var(--meds))', '<path d="M20 3c12 0 17 6 17 17s-5 17-17 17S3 31 3 20 8 3 20 3z"/>', eyes(17.5) + '<path d="M14 24q6 5.5 12 0"/>'],
+  ['var(--meds)', petals(7, 7.6, 20, 11.2) + '<circle cx="20" cy="20" r="11"/>', '<path d="M12.5 18q2-3 4 0M23.5 18q2-3 4 0"/><path d="M14 23q6 7.5 12 0z" fill="var(--on)"/>']
+];
+const face = i => `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${MOODS[i][0]}">${MOODS[i][1]}</g><g ${INK}>${MOODS[i][2]}</g></svg>`;
+const FACE = INK.replace('--on', '--face');
+const BUDDY = {
+  sleep: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M58 12a38 38 0 1030 56A33 33 0 0158 12z"/><g ${FACE} stroke-width="3.4"><path d="M27 54q5 5 10 0M47 60q5 5 10 0M36 70q4 3 8 1"/><path stroke="var(--on)" d="M70 22h11L70 35h11M88 42h7l-7 8h7"/></g></svg>`,
+  pain: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M50 90C22 70 7 54 9 35 11 17 34 8 50 27 66 8 89 17 91 35c2 19-13 35-41 55z"/><g ${FACE} stroke-width="3.4"><path d="M32 47v.01M56 47v.01" stroke-width="7"/><path d="M37 61q7-5 14 0"/></g><g transform="rotate(-32 73 30)"><rect x="57" y="23" width="32" height="14" rx="7" fill="var(--sleep)"/><path d="M69 27.5v.01M77 27.5v.01M69 32.5v.01M77 32.5v.01" ${INK} stroke-width="2.6"/></g></svg>`,
+  meds: `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(24 50 50)"><rect x="27" y="7" width="46" height="86" rx="23" fill="var(--art)"/><path d="M27 48V30a23 23 0 0146 0v18z" fill="var(--pain)"/><g ${FACE} stroke-width="3.4"><path d="M41 60v.01M59 60v.01" stroke-width="7"/><path d="M43 70q7 7 14 0"/></g></g></svg>`
+};
+const buddy = k => h('span', { class: 'buddy', html: BUDDY[k] });
+const THEMES = { ber: ['Ber', '#FF8DBA', '#B7A3FF', '#76DFC0', '#3A1145'], haf: ['Haf', '#8DB2FF', '#6FE0D2', '#FF9C94', '#0B2D52'], sol: ['Sólsetur', '#FF8468', '#FFCB47', '#C8A4FF', '#50182C'], lime: ['Lime', '#B8E53F', '#FF97CB', '#A4B4FF', '#1E3320'] };
+const themePick = () => {
+  const box = h('div', { class: 'themes', role: 'group', 'aria-label': 'Litir' });
+  for (const [k, [name, a, b, c, ink]] of Object.entries(THEMES)) box.append(h('button', { type: 'button', 'aria-pressed': String(db.settings.theme === k), onclick: ev => {
+    db.settings.theme = k; persist(); look(); [...box.children].forEach(x => x.setAttribute('aria-pressed', String(x === ev.currentTarget)));
+  } }, h('span', { html: `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${b}">${petals(7, 7.6, 20, 11.2)}</g><circle cx="20" cy="20" r="11.5" fill="${a}"/><g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"><path d="M15.5 18v.01M24.5 18v.01" stroke-width="3.6"/><path d="M16 22.5q4 4 8 0"/></g><circle cx="33" cy="7" r="5" fill="${c}"/></svg>` }), name));
+  return box;
+};
+const FACE_TXT = ['Mjög illa', 'Illa', 'Sæmilega', 'Vel', 'Mjög vel'];
 const FACE_LOW = ['mjög illa', 'illa', 'sæmilega', 'vel', 'mjög vel'];
 const TITLE = { sleep: 'Svefn', pain: 'Verkir og líðan', meds: 'Lyf' };
 const HELP = { yes: 'Já', some: 'Aðeins', no: 'Nei' };
@@ -104,7 +130,7 @@ const app = document.getElementById('app');
 const go = path => { location.hash = '#/' + path; };
 const back = () => history.back();
 const iconBtn = (icon, label, onclick, disabled) => h('button', { type: 'button', class: 'icon', 'aria-label': label, onclick, disabled: !!disabled, html: ICON[icon] });
-const bar = (title, kind) => h('header', { class: 'bar ' + (kind ? 'c-' + kind : 'plain') }, iconBtn('back', 'Til baka', back), h('h1', null, title));
+const bar = (title, kind) => h('header', { class: 'bar ' + (kind ? 'c-' + kind : 'plain') }, iconBtn('back', 'Til baka', back), h('h1', null, title), kind ? buddy(kind) : null);
 
 // ---------- Útreikningar ----------
 const sorted = () => [...db.entries].sort((a, b) => b.at.localeCompare(a.at) || b.made.localeCompare(a.made));
@@ -139,12 +165,12 @@ function earn(quiet) {
   if (!quiet && db.settings.badges) newBadges.push(...got);
 }
 const SHAPE = {
-  total: '<circle class="body" cx="40" cy="40" r="34"/>',
-  days: '<path class="body" d="M40 5l30 17.5v35L40 75 10 57.5v-35z" stroke-linejoin="round"/>',
-  filled: '<rect class="body" x="11" y="11" width="58" height="58" rx="14" transform="rotate(45 40 40) translate(6 6) scale(.85)"/>',
-  run: '<path class="body" d="M3 66L30 14l11 17 9-12 27 47z" stroke-linejoin="round"/>'
+  total: petals(8, 11, 40, 23) + '<circle cx="40" cy="40" r="24"/>',
+  days: '<path d="M22 62a15 15 0 01-2-30 21 21 0 0140-3 17 17 0 01-1 33z"/>',
+  filled: '<path d="M40 69C19 54 9 43 10 29 12 15 30 9 40 23 50 9 68 15 70 29c1 14-9 25-30 40z"/>',
+  run: '<path d="M40 8l9.5 19.5 21.5 3-15.5 15 3.7 21.5L40 57 20.8 67l3.7-21.5L9 30.5l21.5-3z"/>'
 };
-const medal = (b, on) => h('span', { html: `<svg class="medal c-${b.c}${on ? '' : ' off'}" viewBox="0 0 80 80" aria-hidden="true">${SHAPE[b.by]}<text x="40" y="${b.by === 'run' ? 60 : 49}">${b.n}</text></svg>` });
+const medal = (b, on) => h('span', { html: `<svg class="medal c-${b.c}${on ? '' : ' off'}" viewBox="0 0 80 80" aria-hidden="true"><g class="rim">${SHAPE[b.by]}</g><g class="body">${SHAPE[b.by]}</g>${on ? '' : `<g fill="var(--sky)">${SHAPE[b.by]}</g>`}<text x="40" y="${{ total: 49, days: 54, filled: 47, run: 51 }[b.by]}">${b.n}</text></svg>` });
 
 function store(entry, isNew) {
   const before = JSON.stringify(db);
@@ -165,14 +191,23 @@ function remove(entry) {
 let chartBack = 0, shown = 7;
 function home() {
   const nav = (path, icon, label) => h('a', { href: '#/' + path }, h('span', { html: ICON[icon] }), label);
-  const hill = t => h('a', { class: 'hill ' + t, href: '#/skra/' + t }, h('span', null, TITLE[t]), h('span', { html: ICON[t] }));
+  const hill = t => h('a', { class: 'hill ' + t, href: '#/skra/' + t }, h('span', null, TITLE[t]), buddy(t));
   return [
-    h('header', { class: 'top' }, h('h1', null, 'EK'),
+    h('header', { class: 'top' }, h('h1', null, hello()),
       h('nav', { 'aria-label': 'Valmynd' }, nav('deila', 'share', 'Deila'), nav('spurningar', 'ask', 'Spurningar'), nav('stillingar', 'gear', 'Stillingar'))),
-    badgeCard(), helpCard(),
-    h('div', { class: 'hills', role: 'group', 'aria-label': 'Skrá' }, ['sleep', 'pain', 'meds'].map(hill)),
+    badgeCard(), helpCard(), themeCard(),
+    h('div', { class: 'hills', role: 'group', 'aria-label': 'Skrá' }, ['pain', 'sleep', 'meds'].map(hill)),
     chart(), week(), logList(), badgeLine()
   ];
+}
+function hello() {
+  const hr = new Date().getHours();
+  return hr < 5 ? 'Góða nótt' : hr < 18 ? 'Góðan daginn' : 'Gott kvöld';
+}
+function themeCard() {
+  if (db.settings.picked) return null;
+  return h('div', { class: 'ask' }, h('h2', null, 'Veldu þína liti'), themePick(),
+    h('button', { type: 'button', class: 'btn fill wide', style: 'margin-top:.75rem', onclick: () => { db.settings.picked = true; persist(); render(true); } }, 'Nota þessa liti'));
 }
 function badgeCard() {
   if (!newBadges.length || !db.settings.badges) return null;
@@ -219,7 +254,7 @@ function chart() {
     h('div', { class: 'chart' }, cols,
       h('span', { class: 'cap', style: 'top:0' }, 'Verkir, meðaltal dagsins'),
       h('span', { class: 'cap', style: 'top:7.8rem' }, 'Svefn í klukkustundum')),
-    h('p', { class: 'soft small' }, 'Grænn punktur: lyf skráð. Ýttu á dag til að sjá hann eða bæta við.'));
+    h('p', { class: 'soft small' }, 'Punktur: lyf skráð. Ýttu á dag til að sjá hann eða bæta við.'));
 }
 function week() {
   const sum = from => {
@@ -256,7 +291,7 @@ function describe(e) {
   if (e.note) bits.push(e.note);
   return [title, bits.join('\n')];
 }
-const entryRow = e => { const [t, sub] = describe(e); return h('li', null, h('a', { class: 'entry c-' + e.type, href: '#/breyta/' + e.id }, h('time', null, timeOf(e.at)), h('div', null, h('strong', null, t), sub ? h('p', null, sub) : null))); };
+const entryRow = e => { const [t, sub] = describe(e); return h('li', null, h('a', { class: 'entry c-' + e.type, href: '#/breyta/' + e.id }, h('span', { class: 'dot', html: ICON[e.type] }), h('div', null, h('strong', null, t), sub ? h('p', null, sub) : null), h('time', null, timeOf(e.at)))); };
 function logList() {
   const m = new Map();
   for (const e of sorted()) { const d = dayOf(e.at); if (!m.has(d)) m.set(d, []); m.get(d).push(e); }
@@ -282,7 +317,7 @@ const choose = (cls, opts, get, set) => {
 };
 const field = (label, ...kids) => { const f = h('fieldset', null, h('legend', { class: 'q' }, label), ...kids); return f; };
 const painField = (e, label) => field(label,
-  choose('scale', [...Array.from({ length: 10 }, (_, i) => ({ v: i + 1, txt: String(i + 1), cls: i > 4 ? 'deep' : null, style: `--p:${[8, 15, 23, 32, 42, 64, 73, 82, 91, 100][i]}%` })), { v: 0, txt: 'Engir verkir', cls: 'none' }], () => e.pain, v => { e.pain = v; }),
+  choose('scale', [...Array.from({ length: 10 }, (_, i) => ({ v: i + 1, txt: String(i + 1), style: `--p:${[10, 20, 30, 40, 50, 60, 70, 80, 90, 100][i]}%` })), { v: 0, txt: 'Engir verkir', cls: 'none' }], () => e.pain, v => { e.pain = v; }),
   h('div', { class: 'ends' }, h('span', null, '1 er mjög vægt'), h('span', null, '10 er óbærilegt')));
 const faceField = (e, key, label) => field(label, choose('faces', FACE_TXT.map((txt, i) => ({ v: i + 1, txt, html: face(i) })), () => e[key], v => { e[key] = v; }));
 function stepField(e, key, label, o) {
@@ -427,7 +462,8 @@ function settings() {
     h('div', null, h('h2', { class: 'q' }, 'Það sem gæti gert verkina verri'), h('ul', { class: 'rows' }, db.causes.map((c, i) => h('li', null, h('span', null, c), rm('causes', i, c)))),
       adder(['Ný ástæða'], v => { addCause(v); render(true); })),
     h('div', null, sw('help', 'Spyrja hvort lyfin hjálpuðu'), sw('badges', 'Merki fyrir skráningar')),
-    field('Útlit', choose('chips', [{ v: 'auto', txt: 'Dökkt á kvöldin og nóttunni' }, { v: 'light', txt: 'Alltaf ljóst' }, { v: 'dark', txt: 'Alltaf dökkt' }], () => db.settings.look, v => { db.settings.look = v || db.settings.look; persist(); look(); })),
+    field('Litir', themePick()),
+    field('Ljóst eða dökkt', choose('chips', [{ v: 'auto', txt: 'Dökkt á kvöldin og nóttunni' }, { v: 'light', txt: 'Alltaf ljóst' }, { v: 'dark', txt: 'Alltaf dökkt' }], () => db.settings.look, v => { db.settings.look = v || db.settings.look; persist(); look(); })),
     h('div', { class: 'stack' }, h('h2', null, 'Sækja gögn úr skrá'), h('p', { class: 'soft' }, 'Notaðu skrá sem þú hefur deilt áður, til dæmis í nýjum síma. Það sem er þegar í símanum helst óbreytt.'),
       file, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, 'Velja skrá'), result))];
 }
@@ -560,7 +596,8 @@ function look() {
   const hr = new Date().getHours(), s = db.settings.look;
   const night = s === 'dark' || (s === 'auto' && (hr >= 20 || hr < 8));
   document.documentElement.toggleAttribute('data-night', night);
-  document.querySelector('meta[name=theme-color]').content = night ? '#0D171C' : '#DDE8EA';
+  document.documentElement.dataset.theme = db.settings.theme;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--sky').trim();
 }
 let homeY = 0, wasHome = true;
 function render(stay) {
@@ -593,4 +630,8 @@ const jump = new URLSearchParams(location.search).get('log');
 if (location.search || location.hash.length > 2) history.replaceState(null, '', location.pathname + '#/');
 render();
 if (TITLE[jump]) go('skra/' + jump);
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  // Ný útgáfa komin: endurhlaða strax ef ekki er verið að skrá.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (wasHome) location.reload(); }, { once: true });
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
