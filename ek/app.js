@@ -9,7 +9,7 @@ const fresh = () => ({
   meds: [['Íbúfen', '1 tafla'], ['Íbúfen', '2 töflur'], ['Parasetamól', '1 tafla'], ['Parasetamól', '2 töflur']]
     .map(([name, dose]) => ({ name, dose })),
   causes: ['Sjúkraþjálfun', 'Að lyfta börnum', 'Langur göngutúr'],
-  settings: { help: true, badges: true, look: 'auto', theme: 'ber', picked: false }
+  settings: { help: true, badges: true, look: 'auto', theme: 'ber' }
 });
 function load() {
   let raw = null;
@@ -91,21 +91,21 @@ const petals = (n, r, c, R) => Array.from({ length: n }, (_, i) => { const a = i
 const eyes = (y, d = 5.5) => `<path d="M${20 - d} ${y}v.01M${20 + d} ${y}v.01" stroke-width="4"/>`;
 // Fimm fígúrur, frá polli upp í blóm.
 const MOODS = [
-  ['var(--pain)', '<path d="M2 31c0-6 6-7 9-12s5-8 9-8 7 4 9 8 9 6 9 12c0 4-7 5-18 5S2 35 2 31z"/>', eyes(23.5) + '<path d="M16 31q4-4 8 0"/>'],
-  ['color-mix(in oklab, var(--pain), var(--sleep))', '<path d="M4 26C4 15 10 8 20 8s16 8 16 18c0 7-5 10-16 10S4 33 4 26z"/>', eyes(21) + '<path d="M15.5 28.5q4.5-3 9 0"/>'],
-  ['var(--sleep)', '<circle cx="20" cy="20" r="16"/>', eyes(18) + '<path d="M15.5 26h9"/>'],
-  ['color-mix(in oklab, var(--sleep), var(--meds))', '<path d="M20 3c12 0 17 6 17 17s-5 17-17 17S3 31 3 20 8 3 20 3z"/>', eyes(17.5) + '<path d="M14 24q6 5.5 12 0"/>'],
-  ['var(--meds)', petals(7, 7.6, 20, 11.2) + '<circle cx="20" cy="20" r="11"/>', '<path d="M12.5 18q2-3 4 0M23.5 18q2-3 4 0"/><path d="M14 23q6 7.5 12 0z" fill="var(--on)"/>']
+  ['var(--bpain)', '<path d="M2 31c0-6 6-7 9-12s5-8 9-8 7 4 9 8 9 6 9 12c0 4-7 5-18 5S2 35 2 31z"/>', eyes(23.5) + '<path d="M16 31q4-4 8 0"/>'],
+  ['color-mix(in oklab, var(--bpain), var(--bsleep))', '<path d="M4 26C4 15 10 8 20 8s16 8 16 18c0 7-5 10-16 10S4 33 4 26z"/>', eyes(21) + '<path d="M15.5 28.5q4.5-3 9 0"/>'],
+  ['var(--bsleep)', '<circle cx="20" cy="20" r="16"/>', eyes(18) + '<path d="M15.5 26h9"/>'],
+  ['color-mix(in oklab, var(--bsleep), var(--bmeds))', '<path d="M20 3c12 0 17 6 17 17s-5 17-17 17S3 31 3 20 8 3 20 3z"/>', eyes(17.5) + '<path d="M14 24q6 5.5 12 0"/>'],
+  ['var(--bmeds)', petals(7, 7.6, 20, 11.2) + '<circle cx="20" cy="20" r="11"/>', '<path d="M12.5 18q2-3 4 0M23.5 18q2-3 4 0"/><path d="M14 23q6 7.5 12 0z" fill="var(--on)"/>']
 ];
 const face = i => `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="${MOODS[i][0]}">${MOODS[i][1]}</g><g ${INK}>${MOODS[i][2]}</g></svg>`;
 const FACE = INK.replace('--on', '--face');
 const BUDDY = {
   sleep: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M58 12a38 38 0 1030 56A33 33 0 0158 12z"/><g ${FACE} stroke-width="3.4"><path d="M27 54q5 5 10 0M47 60q5 5 10 0M36 70q4 3 8 1"/><path stroke="var(--on)" d="M70 22h11L70 35h11M88 42h7l-7 8h7"/></g></svg>`,
-  pain: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M50 90C22 70 7 54 9 35 11 17 34 8 50 27 66 8 89 17 91 35c2 19-13 35-41 55z"/><g ${FACE} stroke-width="3.4"><path d="M32 47v.01M56 47v.01" stroke-width="7"/><path d="M37 61q7-5 14 0"/></g><g transform="rotate(-32 73 30)"><rect x="57" y="23" width="32" height="14" rx="7" fill="var(--sleep)"/><path d="M69 27.5v.01M77 27.5v.01M69 32.5v.01M77 32.5v.01" ${INK} stroke-width="2.6"/></g></svg>`,
-  meds: `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(24 50 50)"><rect x="27" y="7" width="46" height="86" rx="23" fill="var(--art)"/><path d="M27 48V30a23 23 0 0146 0v18z" fill="var(--pain)"/><g ${FACE} stroke-width="3.4"><path d="M41 60v.01M59 60v.01" stroke-width="7"/><path d="M43 70q7 7 14 0"/></g></g></svg>`
+  pain: `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--art)" d="M50 90C22 70 7 54 9 35 11 17 34 8 50 27 66 8 89 17 91 35c2 19-13 35-41 55z"/><g ${FACE} stroke-width="3.4"><path d="M32 47v.01M56 47v.01" stroke-width="7"/><path d="M37 61q7-5 14 0"/></g><g transform="rotate(-32 73 30)"><rect x="57" y="23" width="32" height="14" rx="7" fill="var(--bsleep)"/><path d="M69 27.5v.01M77 27.5v.01M69 32.5v.01M77 32.5v.01" ${INK} stroke-width="2.6"/></g></svg>`,
+  meds: `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(24 50 50)"><rect x="27" y="7" width="46" height="86" rx="23" fill="var(--art)"/><path d="M27 48V30a23 23 0 0146 0v18z" fill="var(--bpain)"/><g ${FACE} stroke-width="3.4"><path d="M41 60v.01M59 60v.01" stroke-width="7"/><path d="M43 70q7 7 14 0"/></g></g></svg>`
 };
 const buddy = k => h('span', { class: 'buddy', html: BUDDY[k] });
-const THEMES = { ber: ['Ber', '#FF8DBA', '#B7A3FF', '#76DFC0', '#3A1145'], haf: ['Haf', '#8DB2FF', '#6FE0D2', '#FF9C94', '#0B2D52'], sol: ['Sólsetur', '#FF8468', '#FFCB47', '#C8A4FF', '#50182C'], lime: ['Lime', '#B8E53F', '#FF97CB', '#A4B4FF', '#1E3320'] };
+const THEMES = { ber: ['Bleikt', '#F79BB9', '#FFD6E3', '#D3B5E5', '#5A2440'], haf: ['Haf', '#8FC3E8', '#D3E8F8', '#9FD9D0', '#1F3F5E'], sol: ['Ferskja', '#F8A98F', '#FFDCCF', '#F3CC79', '#5C2E2A'], lime: ['Lauf', '#B5D88C', '#E1F1CF', '#EFA9C8', '#2D4430'] };
 const themePick = () => {
   const box = h('div', { class: 'themes', role: 'group', 'aria-label': 'Litir' });
   for (const [k, [name, a, b, c, ink]] of Object.entries(THEMES)) box.append(h('button', { type: 'button', 'aria-pressed': String(db.settings.theme === k), onclick: ev => {
@@ -137,6 +137,18 @@ const sorted = () => [...db.entries].sort((a, b) => b.at.localeCompare(a.at) || 
 const medTxt = m => m.dose ? `${m.name}, ${m.dose}` : m.name;
 const listTxt = a => a.length < 2 ? a.join('') : a.slice(0, -1).join('; ') + ' og ' + a[a.length - 1];
 const pains = list => list.filter(e => e.pain != null).map(e => e.pain);
+const isDay = e => e.type === 'pain' && (e.high != null || e.low != null || e.avg != null);
+const summaryOf = day => db.entries.filter(e => isDay(e) && dayOf(e.at) === day).sort((a, b) => b.made.localeCompare(a.made))[0];
+// Mest, minnst og meðaltal: það sem hún merkti sjálf gildir, annars reiknað úr skráningum dagsins.
+function painOf(es) {
+  const s = es.filter(isDay).sort((a, b) => b.made.localeCompare(a.made))[0] || {};
+  let v = pains(es.filter(e => e.type === 'pain')), night = false;
+  if (!v.length && !s.id) { v = pains(es); night = v.length > 0; }
+  const high = s.high ?? (v.length ? Math.max(...v, s.low ?? 0, s.avg ?? 0) : null), low = s.low ?? (v.length ? Math.min(...v, s.high ?? 10, s.avg ?? 10) : null);
+  let mean = s.avg ?? avg(v);
+  if (s.avg == null && mean != null) mean = Math.min(high ?? 10, Math.max(low ?? 0, mean));
+  return { high, low, avg: mean, night };
+}
 function byDay() {
   const m = new Map();
   for (const e of db.entries) { const d = dayOf(e.at); if (!m.has(d)) m.set(d, []); m.get(d).push(e); }
@@ -195,19 +207,15 @@ function home() {
   return [
     h('header', { class: 'top' }, h('h1', null, hello()),
       h('nav', { 'aria-label': 'Valmynd' }, nav('deila', 'share', 'Deila'), nav('spurningar', 'ask', 'Spurningar'), nav('stillingar', 'gear', 'Stillingar'))),
-    badgeCard(), helpCard(), themeCard(),
+    badgeCard(), helpCard(),
     h('div', { class: 'hills', role: 'group', 'aria-label': 'Skrá' }, ['pain', 'sleep', 'meds'].map(hill)),
+    h('section', null, dayPain(today(), 'Verkir í dag')),
     chart(), week(), logList(), badgeLine()
   ];
 }
 function hello() {
   const hr = new Date().getHours();
   return hr < 5 ? 'Góða nótt' : hr < 18 ? 'Góðan daginn' : 'Gott kvöld';
-}
-function themeCard() {
-  if (db.settings.picked) return null;
-  return h('div', { class: 'ask' }, h('h2', null, 'Veldu þína liti'), themePick(),
-    h('button', { type: 'button', class: 'btn fill wide', style: 'margin-top:.75rem', onclick: () => { db.settings.picked = true; persist(); render(true); } }, 'Nota þessa liti'));
 }
 function badgeCard() {
   if (!newBadges.length || !db.settings.badges) return null;
@@ -235,13 +243,13 @@ function chart() {
   const range = a.getMonth() === b.getMonth() ? `${a.getDate()}.–${b.getDate()}. ${MONTHS[b.getMonth()]}`
     : `${a.getDate()}. ${MONTHS[a.getMonth()]} – ${b.getDate()}. ${MONTHS[b.getMonth()]}`;
   const cols = days.map(d => {
-    const es = m.get(d) || [], p = avg(pains(es)), sl = es.filter(e => e.type === 'sleep');
+    const es = m.get(d) || [], pn = painOf(es), p = pn.avg ?? pn.high ?? pn.low, sl = es.filter(e => e.type === 'sleep');
     const hrs = sl.map(e => e.hours).filter(x => x != null), hr = hrs.length ? Math.max(...hrs) : null;
     const med = es.filter(e => e.type === 'meds').length;
     const gap = !es.length && d > first && d < today();
-    const say = es.length ? [p != null && `verkir ${num(p)}`, hr != null && `svefn ${num(hr)} klst.`, med && `lyf ${med} sinnum`].filter(Boolean).join(', ') || 'skráð' : 'ekkert skráð';
+    const say = es.length ? [p != null && `verkir ${num(p)}` + (pn.high > pn.low ? `, mest ${pn.high}, minnst ${pn.low}` : ''), hr != null && `svefn ${num(hr)} klst.`, med && `lyf ${med} sinnum`].filter(Boolean).join(', ') || 'skráð' : 'ekkert skráð';
     return h('button', { type: 'button', class: `day${gap ? ' gap' : ''}${d === today() ? ' today' : ''}`, 'aria-label': `${longDay(d)}: ${say}`, onclick: () => go('dagur/' + d) },
-      h('span', { class: 'plot' }, p != null && [num(p), h('i', { style: `height:${p * 8.2}%` })]),
+      h('span', { class: 'plot' }, p != null && [h('span', { style: `margin-bottom:${Math.max(0, (pn.high ?? p) - p) * 8.2 * .064}rem` }, num(p)), h('i', { style: `height:${p * 8.2}%` }), pn.high > pn.low ? h('u', { style: `bottom:${pn.low * 8.2}%;height:${(pn.high - pn.low) * 8.2}%` }) : null]),
       h('span', { class: 'plot s' }, hr != null ? [num(hr), h('i', { style: `height:${Math.min(hr, 12) * 6.4}%` })] : sl.length ? h('i', { class: 'open' }) : null),
       h('span', { class: 'pill' }, med ? h('b') : null),
       h('span', { class: 'when' }, h('b', null, String(noon(d).getDate())), DAYS[noon(d).getDay()][0].toUpperCase()));
@@ -252,7 +260,7 @@ function chart() {
         iconBtn('back', 'Fyrri tvær vikur', () => { chartBack++; render(true); }),
         iconBtn('next', 'Næstu tvær vikur', () => { chartBack--; render(true); }, !chartBack))),
     h('div', { class: 'chart' }, cols,
-      h('span', { class: 'cap', style: 'top:0' }, 'Verkir, meðaltal dagsins'),
+      h('span', { class: 'cap', style: 'top:0' }, 'Verkir að meðaltali, strikið sýnir minnst og mest'),
       h('span', { class: 'cap', style: 'top:7.8rem' }, 'Svefn í klukkustundum')),
     h('p', { class: 'soft small' }, 'Punktur: lyf skráð. Ýttu á dag til að sjá hann eða bæta við.'));
 }
@@ -261,7 +269,8 @@ function week() {
     const lo = addDays(today(), from - 6), hi = addDays(today(), from);
     const es = db.entries.filter(e => dayOf(e.at) >= lo && dayOf(e.at) <= hi);
     const w = es.filter(e => e.type === 'sleep' && e.wakes != null);
-    return { n: es.length, pain: avg(pains(es)), nights: w.length, bad: w.filter(e => e.wakes >= 3).length, meds: es.filter(e => e.type === 'meds').length };
+    const m = new Map(); es.forEach(e => m.set(dayOf(e.at), [...(m.get(dayOf(e.at)) || []), e]));
+    return { n: es.length, pain: avg([...m.values()].map(x => painOf(x).avg).filter(x => x != null)), nights: w.length, bad: w.filter(e => e.wakes >= 3).length, meds: es.filter(e => e.type === 'meds').length };
   };
   const a = sum(0), b = sum(-7);
   if (!a.n) return null;
@@ -273,8 +282,17 @@ function week() {
       row('Nætur þar sem þú vaknaðir þrisvar eða oftar', nights(a) || '–', nights(b)),
       row('Hversu oft lyf voru skráð', String(a.meds), String(b.meds))));
 }
+function dayPain(day, title) {
+  const p = painOf(db.entries.filter(e => dayOf(e.at) === day)), s = summaryOf(day);
+  const box = (label, v) => h('div', null, h('dt', null, label), h('dd', null, v == null ? '–' : num(v)));
+  return h('div', null, h('h2', null, title),
+    h('dl', { class: 'three' }, box('Mest', p.high), box('Minnst', p.low), box('Meðaltal', p.avg)),
+    p.night ? h('p', { class: 'soft small', style: 'margin-bottom:.75rem' }, 'Þetta eru verkirnir um nóttina. Ekkert er skráð yfir daginn enn.') : null,
+    h('a', { class: 'btn wide', href: s ? '#/breyta/' + s.id : `#/skra/pain/${day}/dagur` }, s ? 'Breyta' : 'Merkja mest, minnst og meðaltal'));
+}
 function describe(e) {
   const bits = [];
+  if (isDay(e) && e.mood) bits.push(`Leið ${FACE_LOW[e.mood - 1]}`);
   if (e.type === 'meds') {
     if (HELP[e.helped]) bits.push('Hjálpaði: ' + HELP[e.helped].toLowerCase());
   }
@@ -285,13 +303,14 @@ function describe(e) {
     title = cap([e.quality && `svaf ${FACE_LOW[e.quality - 1]}`, e.hours != null && `${num(e.hours)} klst.`].filter(Boolean).join(', ') || 'svefn');
     if (e.wakes != null) bits.push(e.wakes ? `Vaknaði ${e.wakes} sinnum`.replace(/ 1 sinnum/, ' einu sinni').replace(/ 2 sinnum/, ' tvisvar').replace(/ 3 sinnum/, ' þrisvar') : 'Vaknaði ekki');
     if (pain) bits.push(cap(pain) + ' um nóttina');
-  } else title = cap([pain, e.mood && `leið ${FACE_LOW[e.mood - 1]}`].filter(Boolean).join(', ') || 'athugasemd');
+  } else if (isDay(e)) title = 'Yfir daginn: ' + [e.high != null && `mest ${e.high}`, e.low != null && `minnst ${e.low}`, e.avg != null && `meðaltal ${e.avg}`].filter(Boolean).join(', ');
+  else title = cap([pain, e.mood && `leið ${FACE_LOW[e.mood - 1]}`].filter(Boolean).join(', ') || 'athugasemd');
   if (e.same?.length) bits.push('Sama dag: ' + e.same.join(', '));
   if (e.before?.length) bits.push('Daginn áður: ' + e.before.join(', '));
   if (e.note) bits.push(e.note);
   return [title, bits.join('\n')];
 }
-const entryRow = e => { const [t, sub] = describe(e); return h('li', null, h('a', { class: 'entry c-' + e.type, href: '#/breyta/' + e.id }, h('span', { class: 'dot', html: ICON[e.type] }), h('div', null, h('strong', null, t), sub ? h('p', null, sub) : null), h('time', null, timeOf(e.at)))); };
+const entryRow = e => { const [t, sub] = describe(e); return h('li', null, h('a', { class: 'entry c-' + e.type, href: '#/breyta/' + e.id }, h('span', { class: 'dot', html: ICON[e.type] }), h('div', null, h('strong', null, t), sub ? h('p', null, sub) : null), isDay(e) ? h('span') : h('time', null, timeOf(e.at)))); };
 function logList() {
   const m = new Map();
   for (const e of sorted()) { const d = dayOf(e.at); if (!m.has(d)) m.set(d, []); m.get(d).push(e); }
@@ -316,9 +335,9 @@ const choose = (cls, opts, get, set) => {
   paint(); return box;
 };
 const field = (label, ...kids) => { const f = h('fieldset', null, h('legend', { class: 'q' }, label), ...kids); return f; };
-const painField = (e, label) => field(label,
-  choose('scale', [...Array.from({ length: 10 }, (_, i) => ({ v: i + 1, txt: String(i + 1), style: `--p:${[10, 20, 30, 40, 50, 60, 70, 80, 90, 100][i]}%` })), { v: 0, txt: 'Engir verkir', cls: 'none' }], () => e.pain, v => { e.pain = v; }),
-  h('div', { class: 'ends' }, h('span', null, '1 er mjög vægt'), h('span', null, '10 er óbærilegt')));
+const painField = (e, label, key = 'pain') => field(label,
+  choose(key === 'pain' ? 'scale' : 'scale low', [...Array.from({ length: 10 }, (_, i) => ({ v: i + 1, txt: String(i + 1), style: `--p:${[22, 30, 38, 46, 54, 63, 72, 81, 90, 100][i]}%` })), { v: 0, txt: 'Engir verkir', cls: 'none' }], () => e[key], v => { e[key] = v; }),
+  key !== 'pain' ? null : h('div', { class: 'ends' }, h('span', null, '1 er mjög vægt'), h('span', null, '10 er óbærilegt')));
 const faceField = (e, key, label) => field(label, choose('faces', FACE_TXT.map((txt, i) => ({ v: i + 1, txt, html: face(i) })), () => e[key], v => { e[key] = v; }));
 function stepField(e, key, label, o) {
   const out = h('output', { 'aria-live': 'polite' });
@@ -391,7 +410,8 @@ function medField(e, quick) {
   paint(); box.repaint = paint;
   return box;
 }
-function form(type, day, old) {
+function form(type, day, old, whole) {
+  if (type === 'pain' && old) whole = isDay(old);
   const now = new Date();
   const at = day && day !== today() ? `${day}T${type === 'sleep' ? '08:00' : '12:00'}` : stamp(now);
   const e = old ? JSON.parse(JSON.stringify(old)) : { id: uid(), type, at, made: stamp(now), note: '', ...(type === 'meds' ? { items: [], helped: null } : { pain: null, same: [], before: [] }) };
@@ -403,14 +423,22 @@ function form(type, day, old) {
     if (!e.at) { err.textContent = 'Veldu dag og tíma.'; return; }
     if (new Date(e.at) > Date.now() + 6e4) { err.textContent = 'Þessi tími er ekki kominn. Veldu fyrri tíma.'; return; }
     e.note = (e.note || '').trim();
-    const some = type === 'meds' ? e.items.length : [e.pain, e.mood, e.quality, e.hours, e.wakes].some(v => v != null) || e.note || e.same.length || e.before.length;
+    const some = type === 'meds' ? e.items.length : [e.pain, e.high, e.low, e.avg, e.mood, e.quality, e.hours, e.wakes].some(v => v != null) || e.note || e.same.length || e.before.length;
     if (!some) { err.textContent = type === 'meds' ? 'Veldu að minnsta kosti eitt lyf.' : 'Fylltu út að minnsta kosti eitt atriði.'; return; }
+    if (whole) {
+      if (e.high == null && e.low == null && e.avg == null) { err.textContent = 'Merktu mest, minnst eða meðaltal.'; return; }
+      const [lo, me, hi] = [e.low, e.avg, e.high], over = (a, b) => a != null && b != null && a > b;
+      if (over(lo, hi)) { err.textContent = 'Minnsti verkur getur ekki verið meiri en sá mesti.'; return; }
+      if (over(lo, me) || over(me, hi)) { err.textContent = 'Meðaltalið þarf að vera á milli minnsta og mesta.'; return; }
+    }
     if (!store(e, !old)) return;
     toast('Vistað', undoable ? () => { db.entries = db.entries.filter(x => x.id !== e.id); persist(); render(); } : null);
     if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
     back();
   };
-  const when = h('label', null, h('span', { class: 'q' }, type === 'sleep' ? 'Hvenær vaknaðirðu?' : 'Hvenær?'),
+  const when = whole ? h('label', null, h('span', { class: 'q' }, 'Hvaða dag?'),
+    h('input', { type: 'date', value: dayOf(e.at), max: today(), oninput: ev => { const v = ev.target.value; e.at = v ? `${v}T${v === today() ? timeOf(stamp(new Date())) : '12:00'}` : ''; } }))
+    : h('label', null, h('span', { class: 'q' }, type === 'sleep' ? 'Hvenær vaknaðirðu?' : 'Hvenær?'),
     h('input', { type: 'datetime-local', value: e.at, max: stamp(now), oninput: ev => { e.at = ev.target.value; paintNight(); if (meds && e.at) meds.repaint(); } }), type === 'sleep' ? night : null);
   paintNight();
   let body;
@@ -419,6 +447,8 @@ function form(type, day, old) {
     stepField(e, 'hours', 'Hvað svafstu lengi?', { by: .5, max: 24, up: 7, down: 6.5, txt: v => num(v) + ' klst.' }),
     stepField(e, 'wakes', 'Hvað vaknaðirðu oft?', { by: 1, max: 30, up: 1, down: 0, txt: v => v === 0 ? 'Aldrei' : v === 1 ? 'Einu sinni' : v === 2 ? 'Tvisvar' : v === 3 ? 'Þrisvar' : v + ' sinnum' }),
     painField(e, 'Verkir um nóttina'), causeField(e), noteField(e), when];
+  else if (type === 'pain' && whole) body = [painField(e, 'Hvað var verkurinn mestur?', 'high'), painField(e, 'Hvað var hann minnstur?', 'low'), painField(e, 'Hvað var hann að meðaltali?', 'avg'),
+    faceField(e, 'mood', 'Hvernig leið þér yfir daginn?'), causeField(e), noteField(e), when];
   else if (type === 'pain') body = [painField(e, 'Hversu miklir eru verkirnir?'), faceField(e, 'mood', 'Hvernig líður þér?'), causeField(e), noteField(e), when];
   else {
     meds = medField(e, old ? null : items => { e.items = JSON.parse(JSON.stringify(items)); finish(true); });
@@ -426,7 +456,12 @@ function form(type, day, old) {
   }
   // Þegar fyllt er í liðinn dag sést dagurinn efst.
   const past = !old && day && day !== today();
-  return [bar(TITLE[type], type), h('div', { class: 'page', onclick: () => { err.textContent = ''; } }, past ? h('p', { class: 'soft' }, longDay(day)) : null, body, err),
+  return [bar(TITLE[type], type), h('div', { class: 'page', onclick: () => { err.textContent = ''; } }, past ? h('p', { class: 'soft' }, longDay(day)) : null,
+    type === 'pain' && !old ? h('div', { class: 'seg', role: 'group', 'aria-label': 'Hvað viltu skrá?' }, [[false, past ? 'Á ákveðnum tíma' : 'Núna'], [true, 'Yfir daginn']].map(([w, txt]) =>
+      h('button', { type: 'button', 'aria-pressed': String(!!whole === w), onclick: () => {
+        const dd = day || today(), s = w && summaryOf(dd);
+        location.replace(s ? '#/breyta/' + s.id : `#/skra/pain/${dd}${w ? '/dagur' : ''}`);
+      } }, txt))) : null, body, err),
     h('div', { class: 'save' }, old ? h('button', { type: 'button', class: 'btn danger', onclick: () => { remove(old); back(); } }, 'Eyða') : null,
       h('button', { type: 'button', class: 'btn fill', onclick: () => { finish(false); if (err.textContent) err.scrollIntoView({ block: 'center' }); } }, 'Vista'))];
 }
@@ -435,6 +470,7 @@ function form(type, day, old) {
 function dayPage(day) {
   const es = sorted().filter(e => dayOf(e.at) === day);
   return [bar(longDay(day)), h('div', { class: 'page log' },
+    day <= today() ? dayPain(day, 'Verkir yfir daginn') : null,
     es.length ? h('ul', null, es.map(entryRow)) : h('p', { class: 'soft' }, 'Ekkert skráð þennan dag. Skráðu það sem þú manst.'),
     day <= today() ? h('div', { class: 'stack' }, h('h2', null, 'Bæta við'), ['sleep', 'pain', 'meds'].map(t => h('a', { class: 'btn wide', href: `#/skra/${t}/${day}` }, TITLE[t]))) : null)];
 }
@@ -480,7 +516,7 @@ function badges() {
 }
 
 // ---------- CSV ----------
-const COLS = ['Tegund', 'Dagsetning', 'Tími', 'Verkir (0-10)', 'Líðan (1-5)', 'Svefngæði (1-5)', 'Svefn (klst.)', 'Vaknaði oft', 'Lyf', 'Hjálpaði', 'Ástæður sama dag', 'Ástæður daginn áður', 'Texti', 'Svarað', 'Skráð', 'Auðkenni'];
+const COLS = ['Tegund', 'Dagsetning', 'Tími', 'Verkir (0-10)', 'Mestir verkir', 'Minnstir verkir', 'Meðalverkur', 'Líðan (1-5)', 'Svefngæði (1-5)', 'Svefn (klst.)', 'Vaknaði oft', 'Lyf', 'Hjálpaði', 'Ástæður sama dag', 'Ástæður daginn áður', 'Texti', 'Svarað', 'Skráð', 'Auðkenni'];
 const T_Q = 'Spurning til læknis', T_M = 'Lyfjalisti', T_C = 'Ástæðulisti';
 const cell = v => {
   let s = v == null ? '' : String(v);
@@ -489,12 +525,12 @@ const cell = v => {
 };
 function toCSV() {
   const rows = [COLS];
-  for (const e of sorted().reverse()) rows.push([TITLE[e.type], dayOf(e.at), timeOf(e.at), e.pain, e.mood, e.quality, e.hours == null ? '' : num(e.hours), e.wakes,
+  for (const e of sorted().reverse()) rows.push([TITLE[e.type], dayOf(e.at), timeOf(e.at), e.pain, e.high, e.low, e.avg, e.mood, e.quality, e.hours == null ? '' : num(e.hours), e.wakes,
     (e.items || []).map(medTxt).join(' + '), HELP[e.helped] || (e.helped === 'skip' ? 'Sleppt' : ''), (e.same || []).join(' + '), (e.before || []).join(' + '), e.note, '', e.made.replace('T', ' '), e.id]);
-  const extra = (t, text, o = {}) => { const r = Array(COLS.length).fill(''); r[0] = t; r[12] = text; Object.entries(o).forEach(([i, v]) => { r[i] = v; }); rows.push(r); };
-  db.questions.forEach(q => extra(T_Q, q.text, { 1: dayOf(q.made), 2: timeOf(q.made), 13: q.done ? 'Já' : 'Nei', 14: q.made.replace('T', ' '), 15: q.id }));
-  db.meds.forEach(m => extra(T_M, '', { 8: medTxt(m) }));
-  db.causes.forEach(c => extra(T_C, '', { 10: c }));
+  const extra = (t, text, o = {}) => { const r = Array(COLS.length).fill(''); r[0] = t; r[COLS.indexOf('Texti')] = text; Object.entries(o).forEach(([k, v]) => { r[COLS.indexOf(k)] = v; }); rows.push(r); };
+  db.questions.forEach(q => extra(T_Q, q.text, { Dagsetning: dayOf(q.made), Tími: timeOf(q.made), Svarað: q.done ? 'Já' : 'Nei', Skráð: q.made.replace('T', ' '), Auðkenni: q.id }));
+  db.meds.forEach(m => extra(T_M, '', { Lyf: medTxt(m) }));
+  db.causes.forEach(c => extra(T_C, '', { 'Ástæður sama dag': c }));
   return '\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n') + '\r\n';
 }
 function parseCSV(text) {
@@ -541,6 +577,7 @@ function fromCSV(text) {
       if (!e.items.length) { out.bad++; continue; }
     } else {
       e.pain = n(g('Verkir (0-10)'), 0, 10); e.same = split(g('Ástæður sama dag')); e.before = split(g('Ástæður daginn áður'));
+      if (type === 'pain') { e.high = n(g('Mestir verkir'), 0, 10); e.low = n(g('Minnstir verkir'), 0, 10); e.avg = n(g('Meðalverkur'), 0, 10); }
       if (type === 'pain') e.mood = n(g('Líðan (1-5)'), 1, 5);
       else { e.quality = n(g('Svefngæði (1-5)'), 1, 5); e.hours = n(g('Svefn (klst.)'), 0, 24); e.wakes = n(g('Vaknaði oft'), 0, 99); }
     }
@@ -601,10 +638,10 @@ function look() {
 }
 let homeY = 0, wasHome = true;
 function render(stay) {
-  const [r = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  const [r = '', a, b, c] = location.hash.replace(/^#\/?/, '').split('/');
   const y = scrollY, okDay = d => /^\d{4}-\d\d-\d\d$/.test(d || '') && !isNaN(noon(d));
   let v = null;
-  if (r === 'skra' && TITLE[a]) v = form(a, okDay(b) ? b : null);
+  if (r === 'skra' && TITLE[a]) v = form(a, okDay(b) ? b : null, null, a === 'pain' && c === 'dagur');
   else if (r === 'breyta') { const e = db.entries.find(x => x.id === a); if (e) v = form(e.type, null, e); }
   else if (r === 'dagur' && okDay(a)) v = dayPage(a);
   else if (r === 'spurningar') v = questions();
