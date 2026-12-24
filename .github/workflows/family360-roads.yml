@@ -1,0 +1,37 @@
+# Sækir vegagögn Íslands (OpenStreetMap, gegnum Geofabrik) einu sinni í mánuði og skrifar family360/roads.txt.gz.
+# Engin gögn um notendur koma hér nærri.
+name: Family 360 vegagögn
+on:
+  schedule:
+    - cron: '23 4 3 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/family360-roads.yml', '.github/family360-roads.py']
+permissions:
+  contents: write
+  pages: write
+concurrency: family360-roads
+jobs:
+  roads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - run: |
+          curl -fsSL --retry 3 -o /tmp/is.osm.pbf https://download.geofabrik.de/europe/iceland-latest.osm.pbf
+          osmium tags-filter -o /tmp/roads.osm.pbf /tmp/is.osm.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service
+          osmium export -f geojsonseq --geometry-types=linestring -x print_record_separator=false -o /tmp/roads.geojsonl /tmp/roads.osm.pbf
+          python3 .github/family360-roads.py /tmp/roads.geojsonl family360/roads.txt.gz
+      - name: Vista
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add family360/roads.txt.gz
+          git diff --cached --quiet && exit 0
+          git commit -m 'Family 360: monthly road data'
+          git pull --rebase && git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
