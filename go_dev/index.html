@@ -56,14 +56,10 @@
     <div class="name">Rue de Net GO</div>
     <div class="spin"></div>
   </div>
-  <script>
-    window.addEventListener('flutter-first-frame', () => {
-      const splash = document.getElementById('splash');
-      if (!splash) return;
-      splash.style.opacity = '0';
-      setTimeout(() => splash.remove(), 300);
-    });
-  </script>
+  <!--
+    No inline script: the Content-Security-Policy (staticwebapp.config.json) allows scripts only from the site's own
+    files. The splash is removed by flutter_bootstrap.js.
+  -->
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

@@ -36,8 +36,24 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"c416acfeb8126e097f758c664aaa3da929e27da0","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
 
 
+// Hides the splash (index.html) once Flutter has drawn its first frame. Here and not in index.html: the
+// Content-Security-Policy (staticwebapp.config.json) allows no inline script.
+window.addEventListener('flutter-first-frame', () => {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  splash.style.opacity = '0';
+  setTimeout(() => splash.remove(), 300);
+});
+
 // No Flutter service worker: the app has its own (sw.js), and a scope holds only one.
-_flutter.loader.load();
+_flutter.loader.load({
+  config: {
+    // Fonts for characters the app's own fonts lack come from the site itself, not Google's font CDN, which the
+    // Content-Security-Policy does not allow. Nothing is kept there, so such characters show as boxes; the app's fonts
+    // (pubspec.yaml) cover Icelandic and the other Latin languages.
+    fontFallbackBaseUrl: 'fallback-fonts/',
+  },
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
